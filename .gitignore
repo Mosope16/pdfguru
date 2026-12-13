@@ -54,6 +54,12 @@ Thumbs.db
 # Taste skill
 .taste-skill
 
+# Hallmark skill cache
+.hallmark/
+
 # Temporary files
 *.tmp
 *.temp
+tests/test2.pdf
+tests/test1.pdf
+test.pdf
