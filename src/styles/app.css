@@ -1,0 +1,144 @@
+/* Hallmark · shape: Workbench · genre: modern-minimal · theme: paperwork (furrow) · hero: Stage · nav: nav-split · footer: footer-columns · mode: redesign · depth: full · v2.0.0
+ * Hallmark · pre-emit critique: P4 H5 E5 S5 R5 V5 · weakest: P, tightened copy around real local WebAssembly execution and eliminated unimplemented tool promises
+ */
+
+html,
+body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background-body);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+button:active:not(:disabled):not([aria-disabled="true"]),
+a.astryx-button:active:not([aria-disabled="true"]) {
+  transform: translateY(1px);
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.paper-hero-section {
+  min-height: calc(100svh - 68px);
+  display: flex;
+  align-items: center;
+}
+
+.paper-hero-grid {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.paper-hero-title {
+  font-family: var(--font-family-heading);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  max-width: 14ch;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.paper-hero-lead {
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.paper-workbench-surface {
+  background-color: var(--color-background-surface);
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: -1px -1px;
+  border: 1px solid var(--color-border-emphasized);
+  border-radius: var(--radius-page);
+  box-shadow: var(--shadow-med);
+}
+
+.paper-sheet {
+  background-color: var(--color-background-card);
+  border: 1px solid var(--color-border-emphasized);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-low);
+  transition: transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.paper-sheet-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-med);
+}
+
+.paper-sheet-selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-muted), var(--shadow-low);
+}
+
+.paper-sheet-danger {
+  border-color: var(--color-error);
+  background-color: var(--color-error-muted);
+}
+
+.paper-thumb-viewport {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-background-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paper-thumb-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.paper-section-measure {
+  max-width: 1320px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.paper-prose-measure {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.paper-mono-num {
+  font-family: var(--font-family-code);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .paper-hero-section {
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-sheet,
+  .paper-thumb-img {
+    transition: none;
+  }
+}
