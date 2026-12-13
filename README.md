@@ -1,76 +1,101 @@
-# React + TypeScript + Vite
+# PDFGuru — Modern Online PDF Toolkit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A privacy-first, client-side PDF toolkit inspired by iLovePDF with 15+ tools. All processing happens in your browser — no uploads, no servers, no tracking.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Merge PDFs** — Combine multiple PDFs into one
+- **Split PDF** — Extract pages or split by ranges
+- **Rotate Pages** — Rotate individual pages or all at once
+- **Organize Pages** — Reorder, delete, rotate pages visually
+- **Delete Pages** — Remove unwanted pages
+- **Extract Pages** — Save selected pages as new PDF
+- **Compress PDF** — Reduce file size (client-side)
+- **JPG to PDF** — Convert images to PDF
+- **PDF to JPG/PNG** — Export pages as images
+- **Protect PDF** — Add password protection (stub — shows limitation)
+- **Unlock PDF** — Remove password (stub — shows limitation)
+- **Watermark** — Add text or image watermarks
+- **Page Numbers** — Add page numbers with formatting options
+- **Edit Metadata** — View and edit PDF properties
+- **Sign PDF** — Add signature (stub)
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** + **TypeScript** + **Vite**
+- **Astryx v0.7.19** — 174 accessible components (design system)
+- **pdf-lib** — Client-side PDF manipulation
+- **pdfjs-dist** — PDF rendering & preview
+- **react-router-dom** — SPA routing
+- **Taste Skill 2.5** — Professional frontend design standard (figma.com / x.ai level)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# Install dependencies
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# Start dev server
+npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# Build for production
+npm run build
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Preview production build
+npm run preview
 
+# Run linting
+npm run lint
+
+# Run Astryx doctor (check component usage)
+npx astryx doctor --built dist
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project Structure
 
 ```
-# pdfguru
+pdfguru/
+├── public/
+│   └── assets/           # Taste skill assets (backgrounds, moments, components, etc.)
+├── src/
+│   ├── components/       # Shared components (Navigation, Footer, ToolPageLayout, FileUpload)
+│   ├── hooks/            # Custom hooks (usePdfThumbnails)
+│   ├── pages/            # Tool pages (Home, Merge, Split, Rotate, Organize, Delete, Extract, ...)
+│   ├── utils/            # PDF utilities (PDFPageInfo, getPDFInfo, parsePageRanges)
+│   ├── main.tsx          # App entry + routing
+│   └── styles/
+│       └── theme.css     # Custom theme (mint-pink-accounts palette)
+├── index.html            # Taste skill HTML structure
+├── vite.config.ts        # Vite config with asset copying
+└── package.json
+```
+
+## Design System
+
+This project uses **Taste Skill 2.5** as the primary frontend design standard:
+
+- One section per screen (hero = 100svh)
+- Equal left/right content edges
+- Real photographs & icons (never drawn placeholders)
+- Hover micro-animations (lift 2px, zoom 1.02-1.03, button press)
+- Shader effects only for tech/software pages
+- Professional typography & spacing tokens from system.css
+- Dealt moments: liquid-hover, marquee-row
+
+Run consistency checks:
+
+```bash
+# Check built page
+node .taste-skill/scripts/consistency.mjs dist/index.html --widths 1440,1024,768,390 --page software --category "PDF Toolkit" --primary "Start Free"
+
+# Check dev server (run dev server first)
+node .taste-skill/scripts/consistency.mjs http://localhost:5173/ --widths 1440,1024,768,390 --page software --category "PDF Toolkit" --primary "Start Free"
+```
+
+## Privacy
+
+All PDF processing runs entirely in your browser using `pdf-lib` and `pdfjs-dist`. No files are uploaded to any server. Your documents never leave your device.
+
+## License
+
+MIT — Free for personal and commercial use.
